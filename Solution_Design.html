@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solution Design | NovaMart Customer Loyalty Platform</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #020617;
+            --bg-secondary: #0f172a;
+            --bg-card: #1e293b;
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --accent: #3b82f6;
+            --border: #334155;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.7;
+        }
+
+        .container {
+            max-width: 860px;
+            margin: 0 auto;
+            padding: 3rem 2rem 5rem;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            margin-bottom: 2rem;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .back-link:hover { color: var(--accent); }
+
+        .back-link svg { width: 16px; height: 16px; }
+
+        h1 {
+            font-size: 2.25rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        h1 span { color: var(--accent); }
+
+        .doc-meta {
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            margin-bottom: 3rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        h2 {
+            font-size: 1.4rem;
+            font-weight: 600;
+            margin-top: 3rem;
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+        }
+
+        h2 span { color: var(--accent); }
+
+        h3 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-top: 2rem;
+            margin-bottom: 0.75rem;
+        }
+
+        p {
+            color: var(--text-secondary);
+            margin-bottom: 1rem;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 1.5rem;
+            font-size: 0.85rem;
+        }
+
+        th {
+            text-align: left;
+            padding: 0.6rem 0.75rem;
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+            font-weight: 600;
+            border-bottom: 1px solid var(--border);
+        }
+
+        td {
+            padding: 0.55rem 0.75rem;
+            border-bottom: 1px solid var(--border);
+            color: var(--text-secondary);
+        }
+
+        code {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.8rem;
+            background: var(--bg-secondary);
+            padding: 0.15rem 0.4rem;
+            border-radius: 4px;
+            color: var(--accent);
+        }
+
+        .code-block {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 0.5rem;
+            padding: 1rem;
+            margin-bottom: 1.5rem;
+            overflow-x: auto;
+        }
+
+        .code-block pre {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.8rem;
+            color: var(--accent);
+            line-height: 1.6;
+            margin: 0;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .card h4 {
+            font-size: 0.95rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .card p { margin-bottom: 0; }
+
+        ul {
+            color: var(--text-secondary);
+            padding-left: 1.25rem;
+            margin-bottom: 1rem;
+        }
+
+        li { margin-bottom: 0.35rem; font-size: 0.9rem; }
+
+        .flow-diagram {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 0.5rem;
+            padding: 1.25rem;
+            margin-bottom: 1.5rem;
+            overflow-x: auto;
+        }
+
+        .flow-diagram pre {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            line-height: 1.5;
+            margin: 0;
+        }
+
+        hr {
+            border: none;
+            border-top: 1px solid var(--border);
+            margin: 2.5rem 0;
+        }
+
+        @media (max-width: 768px) {
+            .container { padding: 2rem 1rem 3rem; }
+            h1 { font-size: 1.75rem; }
+            h2 { font-size: 1.2rem; }
+            table { font-size: 0.8rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+
+        <a href="index.html" class="back-link">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5 3 12m0 0 7.5-7.5M3 12h18"/></svg>
+            Back to Project
+        </a>
+
+        <h1>Solution Design &mdash; <span>NovaMart Rewards</span></h1>
+        <div class="doc-meta">Customer Loyalty Platform &bull; Salesforce Developer Edition &bull; Declarative Implementation</div>
+
+        <!-- 1. Executive Summary -->
+        <h2>1. Executive <span>Summary</span></h2>
+        <p>NovaMart Retail ($50M revenue, 25 stores, 150K active customers) faces rising churn driven by the absence of a loyalty program. Customer retention dropped 20% year-over-year while competitors captured market share with points-based reward systems.</p>
+        <p>This solution delivers a Customer Loyalty Platform on Salesforce using six custom objects, record-triggered and scheduled flows, an Experience Cloud self-service portal, and an executive analytics dashboard. The entire implementation uses declarative tools only.</p>
+
+        <h3>Key Problems Addressed</h3>
+        <ul>
+            <li>18% customer churn rate with no retention mechanism</li>
+            <li>Fragmented customer data across POS, e-commerce, and email systems</li>
+            <li>No ability to reward, segment, or re-engage customers</li>
+            <li>Manual, error-prone processes for any customer recognition</li>
+            <li>No self-service channel for customers to check status or redeem rewards</li>
+        </ul>
+
+        <hr>
+
+        <!-- 2. System Configuration -->
+        <h2>2. System <span>Configuration</span></h2>
+        <p>Environment: Salesforce Developer Edition</p>
+        <table>
+            <tr><th>Setting</th><th>Configuration</th></tr>
+            <tr><td>Experience Cloud</td><td>Enabled (Customer Service template)</td></tr>
+            <tr><td>Email Deliverability</td><td>All Email (for flow-triggered notifications)</td></tr>
+            <tr><td>My Domain</td><td>Registered (required for Experience Cloud)</td></tr>
+            <tr><td>Community Users</td><td>Customer Community license (2 available in Dev Edition)</td></tr>
+        </table>
+
+        <hr>
+
+        <!-- 3. Data Model -->
+        <h2>3. Data Model &amp; <span>Object Architecture</span></h2>
+        <p>Six custom objects model the full loyalty lifecycle. Contact (standard) serves as the identity anchor.</p>
+
+        <h3>3.1 Tier__c</h3>
+        <p>Configuration object storing tier definitions. Rarely changes after initial setup.</p>
+        <table>
+            <tr><th>Field</th><th>Type</th><th>Purpose</th></tr>
+            <tr><td><code>Points_Threshold__c</code></td><td>Number</td><td>Annual points required to qualify</td></tr>
+            <tr><td><code>Points_Multiplier__c</code></td><td>Number (4,2)</td><td>Earning rate multiplier (1.0 to 2.0)</td></tr>
+            <tr><td><code>Tier_Level__c</code></td><td>Number</td><td>Hierarchy position (1=Bronze, 4=Platinum)</td></tr>
+            <tr><td><code>Color_Code__c</code></td><td>Text</td><td>Hex color for UI display</td></tr>
+            <tr><td><code>Benefits__c</code></td><td>Long Text</td><td>Human-readable benefit description</td></tr>
+            <tr><td><code>Is_Active__c</code></td><td>Checkbox</td><td>Allows deactivation without deletion</td></tr>
+        </table>
+
+        <div class="card">
+            <h4>Tier Configuration</h4>
+            <table>
+                <tr><th>Tier</th><th>Threshold</th><th>Multiplier</th><th>Level</th></tr>
+                <tr><td>Bronze</td><td>0</td><td>1.00x</td><td>1</td></tr>
+                <tr><td>Silver</td><td>500</td><td>1.25x</td><td>2</td></tr>
+                <tr><td>Gold</td><td>2,000</td><td>1.50x</td><td>3</td></tr>
+                <tr><td>Platinum</td><td>5,000</td><td>2.00x</td><td>4</td></tr>
+            </table>
+        </div>
+
+        <h3>3.2 Member__c</h3>
+        <p>Core loyalty record. One per Contact, enforced by a duplicate rule. Auto-numbered (NVM-00001).</p>
+        <table>
+            <tr><th>Field</th><th>Type</th><th>Purpose</th></tr>
+            <tr><td><code>Contact__c</code></td><td>Lookup(Contact)</td><td>Identity link</td></tr>
+            <tr><td><code>Current_Tier__c</code></td><td>Lookup(Tier)</td><td>Active tier assignment</td></tr>
+            <tr><td><code>Points_Balance__c</code></td><td>Number</td><td>Redeemable points</td></tr>
+            <tr><td><code>Lifetime_Points__c</code></td><td>Number</td><td>Total points ever earned</td></tr>
+            <tr><td><code>Annual_Points__c</code></td><td>Number</td><td>Points earned this year (drives tier qualification)</td></tr>
+            <tr><td><code>Next_Tier__c</code></td><td>Formula(Text)</td><td>Name of next tier or "Max Tier Reached"</td></tr>
+            <tr><td><code>Points_to_Next_Tier__c</code></td><td>Formula(Number)</td><td>Gap between current annual points and next threshold</td></tr>
+            <tr><td><code>Member_Status__c</code></td><td>Picklist</td><td>Active / Inactive / Suspended</td></tr>
+            <tr><td><code>Preferred_Store__c</code></td><td>Picklist</td><td>Atlanta, Charlotte, Miami, etc.</td></tr>
+        </table>
+
+        <h4>Formula: Points to Next Tier</h4>
+        <div class="code-block">
+            <pre>CASE(Current_Tier__r.Tier_Level__c,
+  1, MAX(0, 500 - Annual_Points__c),
+  2, MAX(0, 2000 - Annual_Points__c),
+  3, MAX(0, 5000 - Annual_Points__c),
+  4, 0,
+  0
+)</pre>
+        </div>
+
+        <h3>3.3 Transaction__c</h3>
+        <p>Master-Detail to Member. Represents purchases and returns.</p>
+        <table>
+            <tr><th>Field</th><th>Type</th><th>Purpose</th></tr>
+            <tr><td><code>Purchase_Amount__c</code></td><td>Currency</td><td>Transaction value (negative for returns)</td></tr>
+            <tr><td><code>Transaction_Type__c</code></td><td>Picklist</td><td>In-Store / Online / Return</td></tr>
+            <tr><td><code>Points_Earned__c</code></td><td>Number</td><td>Auto-populated by flow</td></tr>
+            <tr><td><code>Is_Bonus_Transaction__c</code></td><td>Checkbox</td><td>Flags promotional multiplier transactions</td></tr>
+            <tr><td><code>Bonus_Multiplier__c</code></td><td>Number</td><td>Additional multiplier for bonus events</td></tr>
+            <tr><td><code>Store_Location__c</code></td><td>Picklist</td><td>Where the transaction occurred</td></tr>
+        </table>
+
+        <h3>3.4 Points_Ledger__c</h3>
+        <p>Master-Detail to Member. Immutable audit trail for every point movement.</p>
+        <table>
+            <tr><th>Field</th><th>Type</th><th>Purpose</th></tr>
+            <tr><td><code>Entry_Type__c</code></td><td>Picklist</td><td>Earned / Redeemed / Expired / Return</td></tr>
+            <tr><td><code>Points__c</code></td><td>Number</td><td>Positive for earned, negative for spent/expired</td></tr>
+            <tr><td><code>Transaction__c</code></td><td>Lookup(Transaction)</td><td>Source transaction (if applicable)</td></tr>
+            <tr><td><code>Redemption__c</code></td><td>Lookup(Redemption)</td><td>Source redemption (if applicable)</td></tr>
+            <tr><td><code>Expiration_Date__c</code></td><td>Date</td><td>When these points expire</td></tr>
+        </table>
+
+        <h3>3.5 Reward__c</h3>
+        <p>Standalone object. Stores the rewards catalog.</p>
+        <table>
+            <tr><th>Field</th><th>Type</th><th>Purpose</th></tr>
+            <tr><td><code>Points_Cost__c</code></td><td>Number</td><td>Points required to redeem</td></tr>
+            <tr><td><code>Minimum_Tier__c</code></td><td>Lookup(Tier)</td><td>Tier gate (null = available to all)</td></tr>
+            <tr><td><code>Category__c</code></td><td>Picklist</td><td>Discount / Shipping / Experience / Product</td></tr>
+            <tr><td><code>Inventory_Count__c</code></td><td>Number</td><td>Available stock (null = unlimited)</td></tr>
+            <tr><td><code>Is_Active__c</code></td><td>Checkbox</td><td>Controls catalog visibility</td></tr>
+            <tr><td><code>Total_Redemptions__c</code></td><td>Number</td><td>Running count, updated by flow</td></tr>
+        </table>
+
+        <h3>3.6 Redemption__c</h3>
+        <p>Master-Detail to Member, Lookup to Reward. Created when a member redeems points.</p>
+        <table>
+            <tr><th>Field</th><th>Type</th><th>Purpose</th></tr>
+            <tr><td><code>Reward__c</code></td><td>Lookup(Reward)</td><td>Which reward was redeemed</td></tr>
+            <tr><td><code>Points_Used__c</code></td><td>Number</td><td>Points deducted</td></tr>
+            <tr><td><code>Status__c</code></td><td>Picklist</td><td>Pending / Fulfilled / Cancelled</td></tr>
+        </table>
+
+        <h3>Relationship Diagram</h3>
+        <div class="flow-diagram">
+            <pre>Contact (Standard)
+  └── Member__c (Lookup)
+        ├── Current_Tier__c ──→ Tier__c (Lookup)
+        ├── Transaction__c (Master-Detail)
+        │     └── Points_Ledger__c.Transaction__c (Lookup)
+        ├── Points_Ledger__c (Master-Detail)
+        └── Redemption__c (Master-Detail)
+              └── Reward__c (Lookup)
+                    └── Minimum_Tier__c ──→ Tier__c (Lookup)</pre>
+        </div>
+
+        <hr>
+
+        <!-- 4. Validation Rules -->
+        <h2>4. Data Quality &amp; <span>Validation</span></h2>
+
+        <table>
+            <tr><th>Object</th><th>Rule</th><th>Logic</th></tr>
+            <tr>
+                <td>Member__c</td>
+                <td>Prevent negative balance</td>
+                <td><code>Points_Balance__c &lt; 0</code></td>
+            </tr>
+            <tr>
+                <td>Transaction__c</td>
+                <td>Positive amount for purchases</td>
+                <td><code>Amount &lt;= 0 AND Type != "Return"</code></td>
+            </tr>
+            <tr>
+                <td>Transaction__c</td>
+                <td>Negative/zero amount for returns</td>
+                <td><code>Type = "Return" AND Amount &gt; 0</code></td>
+            </tr>
+            <tr>
+                <td>Redemption__c</td>
+                <td>Sufficient points balance</td>
+                <td><code>ISNEW() AND Points_Used &gt; Member.Points_Balance</code></td>
+            </tr>
+            <tr>
+                <td>Redemption__c</td>
+                <td>Minimum tier check</td>
+                <td><code>ISNEW() AND Member.Tier_Level &lt; Reward.Min_Tier_Level</code></td>
+            </tr>
+        </table>
+
+        <p>A duplicate rule on Member__c (matching on Contact + Member Status) prevents multiple active members per Contact.</p>
+
+        <hr>
+
+        <!-- 5. Automation -->
+        <h2>5. Automation <span>Design</span></h2>
+
+        <h3>5.1 Calculate Transaction Points</h3>
+        <p>Record-Triggered Flow on Transaction__c (After Insert)</p>
+        <div class="flow-diagram">
+            <pre>Transaction Created
+  │
+  ├─ Purchase Path ──→ Calculate: FLOOR(Amount × Tier Multiplier × Bonus Multiplier)
+  │                    ──→ Update Transaction.Points_Earned
+  │                    ──→ Create Points_Ledger (Entry_Type = "Earned")
+  │                    ──→ Update Member: Balance + Lifetime + Annual + Last Activity
+  │
+  └─ Return Path ────→ Calculate: FLOOR(ABS(Amount) × Tier Multiplier)
+                       ──→ Update Transaction.Points_Earned (negative)
+                       ──→ Create Points_Ledger (Entry_Type = "Return")
+                       ──→ Update Member: Balance - Deducted, Annual - Deducted</pre>
+        </div>
+
+        <h3>5.2 Check Tier Upgrade</h3>
+        <p>Record-Triggered Flow on Member__c (After Update, when Annual_Points changes)</p>
+        <div class="flow-diagram">
+            <pre>Annual_Points Changed
+  │
+  ├─ Get all active Tiers (sorted by threshold DESC)
+  ├─ Loop: find highest tier where Annual_Points >= Threshold
+  │        AND Tier_Level > Current Tier Level
+  │
+  ├─ If upgrade found ──→ Update Member.Current_Tier + Tier_Start_Date
+  │                    ──→ Send Tier Upgrade Email
+  │
+  └─ If no upgrade ───→ End (no action)</pre>
+        </div>
+
+        <h3>5.3 Process Redemption</h3>
+        <p>Record-Triggered Flow on Redemption__c (After Insert)</p>
+        <div class="flow-diagram">
+            <pre>Redemption Created
+  │
+  ├─ Create Points_Ledger (Entry_Type = "Redeemed", Points = -Points_Used)
+  ├─ Update Member.Points_Balance (subtract Points_Used)
+  ├─ Update Reward.Total_Redemptions (increment by 1)
+  ├─ If Reward has inventory ──→ Decrement Inventory_Count
+  └─ Send Redemption Confirmation Email</pre>
+        </div>
+
+        <h3>5.4 Welcome Email</h3>
+        <p>Record-Triggered Flow on Member__c (After Insert). Sends enrollment confirmation with tier info and portal login link.</p>
+
+        <h3>5.5 Scheduled Flows</h3>
+        <table>
+            <tr><th>Flow</th><th>Schedule</th><th>Action</th></tr>
+            <tr><td>Points Expiration Warning</td><td>Monthly</td><td>Email members with points expiring within 30 days</td></tr>
+            <tr><td>Expire Points</td><td>Daily</td><td>Zero out expired ledger entries, deduct from balance</td></tr>
+            <tr><td>Annual Tier Evaluation</td><td>Yearly (Jan 1)</td><td>Reset Annual_Points, downgrade tiers that no longer qualify</td></tr>
+        </table>
+
+        <hr>
+
+        <!-- 6. Experience Cloud -->
+        <h2>6. Experience Cloud <span>Portal</span></h2>
+        <p>NovaMart Rewards Portal built on the Customer Service template. Members authenticate via Customer Community login.</p>
+
+        <table>
+            <tr><th>Page</th><th>Content</th></tr>
+            <tr><td>Home / Dashboard</td><td>Points balance, current tier, progress to next tier, recent transactions</td></tr>
+            <tr><td>Rewards Catalog</td><td>Active rewards filtered by tier eligibility, with point costs</td></tr>
+            <tr><td>Redeem (Screen Flow)</td><td><code>SF_Portal_RedeemReward</code> - confirmation flow that creates Redemption records</td></tr>
+            <tr><td>My Activity</td><td>Transaction history, redemption history, points ledger</td></tr>
+        </table>
+
+        <hr>
+
+        <!-- 7. Security -->
+        <h2>7. Security &amp; <span>Access Control</span></h2>
+
+        <h3>7.1 Organization-Wide Defaults</h3>
+        <table>
+            <tr><th>Object</th><th>Internal Access</th><th>External Access</th></tr>
+            <tr><td>Tier__c</td><td>Public Read Only</td><td>Public Read Only</td></tr>
+            <tr><td>Member__c</td><td>Private</td><td>Private</td></tr>
+            <tr><td>Reward__c</td><td>Public Read Only</td><td>Public Read Only</td></tr>
+            <tr><td>Transaction__c</td><td colspan="2">Controlled by Parent (Member)</td></tr>
+            <tr><td>Points_Ledger__c</td><td colspan="2">Controlled by Parent (Member)</td></tr>
+            <tr><td>Redemption__c</td><td colspan="2">Controlled by Parent (Member)</td></tr>
+        </table>
+
+        <h3>7.2 Permission Sets</h3>
+        <table>
+            <tr><th>Permission Set</th><th>Access Level</th></tr>
+            <tr><td>Loyalty Program Admin</td><td>Full CRUD + View All / Modify All on all 6 custom objects</td></tr>
+            <tr><td>Loyalty Store Associate</td><td>Read on Tier/Reward (View All), Create on Transaction/Redemption, Read/Edit on Member (View All)</td></tr>
+        </table>
+
+        <h3>7.3 Portal Profile</h3>
+        <p><strong>NovaMart Portal Member</strong> (cloned from Customer Community User). Read-only on most Member fields. Editable: Marketing_Opt_In, Preferred_Store. Can create Redemption records. A sharing rule grants portal users access to their own Member record only.</p>
+
+        <hr>
+
+        <!-- 8. Reporting -->
+        <h2>8. Reporting &amp; <span>Dashboards</span></h2>
+        <p>Custom report types: Members with Transactions, Members with Redemptions.</p>
+
+        <table>
+            <tr><th>Report</th><th>Type</th><th>Purpose</th></tr>
+            <tr><td>Enrollment Trends</td><td>Line Chart</td><td>New members over time</td></tr>
+            <tr><td>Tier Distribution</td><td>Donut Chart</td><td>Member count per tier</td></tr>
+            <tr><td>Points Economy</td><td>Stacked Bar</td><td>Earned vs. redeemed vs. expired</td></tr>
+            <tr><td>Top Members</td><td>Table</td><td>Ranked by lifetime points</td></tr>
+            <tr><td>Popular Rewards</td><td>Horizontal Bar</td><td>Redemptions by reward</td></tr>
+            <tr><td>Expiring Points</td><td>Summary</td><td>Points liability within 30 days</td></tr>
+            <tr><td>Store Distribution</td><td>Pie Chart</td><td>Members by preferred store</td></tr>
+        </table>
+
+        <hr>
+
+        <!-- 9. Future -->
+        <h2>9. Future <span>Enhancements</span></h2>
+        <table>
+            <tr><th>Enhancement</th><th>Benefit</th><th>Estimated Effort</th></tr>
+            <tr><td>POS Integration</td><td>Real-time transaction sync, eliminate manual entry</td><td>4 weeks</td></tr>
+            <tr><td>Mobile App</td><td>Barcode scanning, push notifications, one-tap redemption</td><td>6 weeks</td></tr>
+            <tr><td>Marketing Cloud</td><td>Automated re-engagement journeys, personalized campaigns</td><td>3 weeks</td></tr>
+            <tr><td>Einstein Analytics</td><td>Churn prediction, customer segmentation, AI recommendations</td><td>4 weeks</td></tr>
+            <tr><td>Referral Program</td><td>Bonus points for member-to-member referrals</td><td>2 weeks</td></tr>
+        </table>
+
+    </div>
+</body>
+</html>

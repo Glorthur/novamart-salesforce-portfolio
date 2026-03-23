@@ -1,0 +1,2020 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NovaMart Rewards | Salesforce Customer Loyalty Platform</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #020617;
+            --bg-secondary: #0f172a;
+            --bg-card: #1e293b;
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --accent: #3b82f6;
+            --accent-hover: #2563eb;
+            --border: #334155;
+            --gold: #FFD700;
+            --silver: #C0C0C0;
+            --bronze: #CD7F32;
+            --platinum: #E5E4E2;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 1rem 2rem;
+            background: rgba(2, 6, 23, 0.8);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .logo span {
+            color: var(--accent);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--text-primary);
+        }
+
+        .nav-social {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .nav-social a {
+            color: var(--text-secondary);
+            transition: color 0.2s;
+        }
+
+        .nav-social a:hover {
+            color: var(--text-primary);
+        }
+
+        .nav-social svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        /* Sections */
+        section {
+            padding: 5rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 5rem 2rem;
+        }
+
+        .section-title {
+            font-size: 1.875rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+        }
+
+        .section-title span {
+            color: var(--accent);
+        }
+
+        .section-subtitle {
+            color: var(--text-secondary);
+            font-size: 1rem;
+            margin-bottom: 2rem;
+            max-width: 600px;
+        }
+
+        /* Hero */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding-top: 5rem;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .hero-subtitle {
+            color: var(--text-secondary);
+            font-size: 1.125rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(90deg, var(--text-primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero h2 {
+            font-size: 1.5rem;
+            font-weight: 400;
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-description {
+            max-width: 600px;
+            color: var(--text-secondary);
+            font-size: 1rem;
+            line-height: 1.75;
+            margin-bottom: 2rem;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        @media (max-width: 1024px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.5rem;
+            font-size: 0.875rem;
+            font-weight: 500;
+            transition: all 0.2s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .btn:hover::after {
+            width: 300px;
+            height: 300px;
+        }
+
+        .btn svg {
+            width: 16px;
+            height: 16px;
+            transition: transform 0.3s ease;
+        }
+
+        .btn:hover svg {
+            transform: translateX(4px);
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--accent-hover);
+        }
+
+        .btn-secondary {
+            background: var(--bg-card);
+            color: var(--text-primary);
+            border: 1px solid var(--border);
+        }
+
+        .btn-secondary:hover {
+            background: var(--bg-secondary);
+        }
+
+        /* About */
+        .about {
+            background: var(--bg-secondary);
+            border-radius: 1rem;
+            padding: 3rem;
+            margin-bottom: 2rem;
+        }
+
+        .about-content p {
+            color: var(--text-secondary);
+            margin-bottom: 1rem;
+            line-height: 1.75;
+        }
+
+        .about-content p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Tags */
+        .tags-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+        }
+
+        .tag {
+            background: var(--bg-card);
+            color: var(--text-secondary);
+            padding: 0.5rem 1rem;
+            border-radius: 9999px;
+            font-size: 0.875rem;
+            border: 1px solid var(--border);
+            transition: all 0.3s ease;
+        }
+
+        .tag:hover {
+            background: var(--accent);
+            color: var(--bg-primary);
+            transform: translateY(-2px);
+        }
+
+        /* Timeline */
+        .experience-section {
+            background: var(--bg-secondary);
+        }
+
+        .timeline {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .timeline-item {
+            background: var(--bg-card);
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            border: 1px solid var(--border);
+            transition: all 0.3s ease;
+        }
+
+        .timeline-item:hover {
+            transform: translateX(8px);
+            border-color: var(--accent);
+        }
+
+        .timeline-header {
+            margin-bottom: 1rem;
+        }
+
+        .timeline-title {
+            font-size: 1.125rem;
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+
+        .timeline-company {
+            color: var(--accent);
+            font-size: 0.875rem;
+        }
+
+        .timeline-meta {
+            display: flex;
+            gap: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .timeline-meta-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+        }
+
+        .timeline-meta-item svg {
+            width: 16px;
+            height: 16px;
+        }
+
+        .timeline-description {
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+            line-height: 1.75;
+        }
+
+        /* Feature Showcase */
+        .feature-showcase {
+            display: grid;
+            grid-template-columns: minmax(280px, 1fr) minmax(300px, 1.5fr);
+            gap: 3rem;
+            align-items: center;
+            padding: 4rem 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .feature-showcase:last-of-type {
+            border-bottom: none;
+        }
+
+        .feature-showcase.reverse {
+            grid-template-columns: minmax(300px, 1.5fr) minmax(280px, 1fr);
+        }
+
+        .feature-showcase.reverse .feature-content {
+            order: 2;
+        }
+
+        .feature-showcase.reverse .feature-visual {
+            order: 1;
+        }
+
+        .feature-number {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--accent);
+            opacity: 0.3;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .feature-title {
+            font-size: 1.75rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 1rem;
+        }
+
+        .feature-description {
+            color: var(--text-secondary);
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+        }
+
+        .feature-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .feature-visual {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .feature-screenshot {
+            background: var(--bg-card);
+            border-radius: 0.75rem;
+            border: 1px solid var(--border);
+            overflow: hidden;
+        }
+
+        /* Browser window frame */
+        .screenshot-window {
+            background: var(--bg-secondary);
+            border-radius: 0.75rem;
+            border: 1px solid var(--border);
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3), 0 0 0 1px rgba(255, 255, 255, 0.05);
+        }
+
+        .screenshot-header {
+            background: var(--bg-card);
+            padding: 0.65rem 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .screenshot-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+        }
+
+        .screenshot-dot.red { background: #ff5f56; }
+        .screenshot-dot.yellow { background: #ffbd2e; }
+        .screenshot-dot.green { background: #27c93f; }
+
+        .screenshot-title {
+            font-size: 0.7rem;
+            color: var(--text-secondary);
+            margin-left: 0.5rem;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .screenshot-window iframe {
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            display: block;
+            border: none;
+        }
+
+        /* Code blocks */
+        .feature-code {
+            background: var(--bg-secondary);
+            border-radius: 0.75rem;
+            border: 1px solid var(--border);
+            overflow: hidden;
+        }
+
+        .code-header {
+            background: var(--bg-card);
+            padding: 0.75rem 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .code-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+
+        .code-dot.red { background: #ff5f56; }
+        .code-dot.yellow { background: #ffbd2e; }
+        .code-dot.green { background: #27c93f; }
+
+        .code-filename {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            margin-left: 0.5rem;
+        }
+
+        .feature-code pre {
+            margin: 0;
+            padding: 1rem;
+            overflow-x: auto;
+        }
+
+        .feature-code code {
+            font-family: 'JetBrains Mono', 'Fira Code', Consolas, monospace;
+            font-size: 0.8rem;
+            color: var(--accent);
+            line-height: 1.6;
+        }
+
+        .feature-error {
+            background: rgba(239, 68, 68, 0.1);
+            border-left: 3px solid #ef4444;
+            padding: 0.75rem 1rem;
+            border-radius: 0 0.5rem 0.5rem 0;
+            font-size: 0.85rem;
+            color: #fca5a5;
+            font-style: italic;
+        }
+
+        /* Video Grid */
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+        }
+
+        .video-card {
+            background: var(--bg-secondary);
+            border-radius: 0.75rem;
+            overflow: hidden;
+        }
+
+        .video-card .screenshot-window {
+            margin-bottom: 0;
+        }
+
+        .video-info {
+            padding: 1.25rem;
+        }
+
+        .video-info h3 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .video-info p {
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+            line-height: 1.6;
+        }
+
+        /* Tier Cards */
+        .tier-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+        }
+
+        .tier-card {
+            background: var(--bg-card);
+            border-radius: 0.75rem;
+            padding: 0;
+            border: 1px solid var(--border);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .tier-card:hover {
+            transform: translateY(-6px);
+            border-color: var(--accent);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .tier-glow {
+            height: 3px;
+            width: 100%;
+        }
+
+        .tier-card.bronze .tier-glow { background: linear-gradient(90deg, transparent, var(--bronze), transparent); }
+        .tier-card.silver .tier-glow { background: linear-gradient(90deg, transparent, var(--silver), transparent); }
+        .tier-card.gold .tier-glow { background: linear-gradient(90deg, transparent, var(--gold), transparent); }
+        .tier-card.platinum .tier-glow { background: linear-gradient(90deg, transparent, var(--platinum), transparent); }
+
+        .tier-card:hover .tier-glow {
+            height: 4px;
+            filter: blur(1px);
+        }
+
+        .tier-top {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 1.75rem 1.25rem 1.25rem;
+            gap: 0.75rem;
+        }
+
+        .tier-icon-ring {
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid var(--border);
+            transition: all 0.3s ease;
+        }
+
+        .tier-card:hover .tier-icon-ring {
+            transform: scale(1.08);
+        }
+
+        .tier-icon-ring svg {
+            width: 24px;
+            height: 24px;
+        }
+
+        .tier-card.bronze .tier-icon-ring { border-color: rgba(205, 127, 50, 0.4); color: var(--bronze); background: rgba(205, 127, 50, 0.08); }
+        .tier-card.silver .tier-icon-ring { border-color: rgba(192, 192, 192, 0.4); color: var(--silver); background: rgba(192, 192, 192, 0.08); }
+        .tier-card.gold .tier-icon-ring { border-color: rgba(255, 215, 0, 0.4); color: var(--gold); background: rgba(255, 215, 0, 0.06); }
+        .tier-card.platinum .tier-icon-ring { border-color: rgba(229, 228, 226, 0.4); color: var(--platinum); background: rgba(229, 228, 226, 0.06); }
+
+        .tier-card h3 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin: 0;
+            text-align: center;
+        }
+
+        .tier-multiplier {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 1.75rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            line-height: 1;
+        }
+
+        .tier-card.bronze .tier-multiplier { color: var(--bronze); }
+        .tier-card.silver .tier-multiplier { color: var(--silver); }
+        .tier-card.gold .tier-multiplier { color: var(--gold); }
+        .tier-card.platinum .tier-multiplier { color: var(--platinum); }
+
+        .tier-multiplier-label {
+            font-size: 0.7rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .tier-threshold-bar {
+            padding: 0.6rem 1.25rem;
+            background: var(--bg-secondary);
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+            text-align: center;
+        }
+
+        .tier-threshold-bar span {
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+        }
+
+        .tier-threshold-bar strong {
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+
+        .tier-benefits {
+            padding: 1rem 1.25rem 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            flex: 1;
+        }
+
+        .tier-benefit-row {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.5rem;
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            line-height: 1.45;
+        }
+
+        .tier-benefit-row svg {
+            width: 14px;
+            height: 14px;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .tier-card.bronze .tier-benefit-row svg { color: var(--bronze); }
+        .tier-card.silver .tier-benefit-row svg { color: var(--silver); }
+        .tier-card.gold .tier-benefit-row svg { color: var(--gold); }
+        .tier-card.platinum .tier-benefit-row svg { color: var(--platinum); }
+
+        /* Roadmap */
+        .roadmap-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .roadmap-item {
+            background: var(--bg-card);
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            border: 1px solid var(--border);
+            transition: all 0.3s ease;
+        }
+
+        .roadmap-item:hover {
+            transform: translateX(8px);
+            border-color: var(--accent);
+        }
+
+        .roadmap-title {
+            font-size: 1.125rem;
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+
+        .roadmap-subtitle {
+            color: var(--accent);
+            font-size: 0.875rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .roadmap-meta {
+            display: flex;
+            gap: 1.5rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .roadmap-meta-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+        }
+
+        .roadmap-meta-item svg {
+            width: 16px;
+            height: 16px;
+        }
+
+        .roadmap-description {
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+            line-height: 1.75;
+        }
+
+        /* Documentation Card */
+        .doc-card {
+            background: var(--bg-card);
+            border-radius: 0.75rem;
+            padding: 2rem;
+            border: 1px solid var(--border);
+            transition: all 0.3s ease;
+            display: block;
+        }
+
+        .doc-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--accent);
+        }
+
+        .doc-card h3 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+        }
+
+        .doc-card p {
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+            line-height: 1.75;
+            margin-bottom: 1rem;
+        }
+
+        .doc-card .project-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .doc-card .project-tag {
+            background: var(--bg-secondary);
+            color: var(--text-secondary);
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 2rem;
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+            border-top: 1px solid var(--border);
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        nav {
+            animation: slideDown 0.6s ease-out;
+        }
+
+        .hero-subtitle {
+            opacity: 0;
+            animation: fadeInUp 0.6s ease-out 0.2s forwards;
+        }
+
+        .hero h1 {
+            opacity: 0;
+            animation: fadeInUp 0.6s ease-out 0.4s forwards;
+        }
+
+        .hero h2 {
+            opacity: 0;
+            animation: fadeInUp 0.6s ease-out 0.6s forwards;
+        }
+
+        .hero-description {
+            opacity: 0;
+            animation: fadeInUp 0.6s ease-out 0.8s forwards;
+        }
+
+        .hero-buttons {
+            opacity: 0;
+            animation: fadeInUp 0.6s ease-out 1s forwards;
+        }
+
+        /* Scroll-triggered animations */
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+
+        .animate-on-scroll.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .stagger-children > * {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.4s ease-out, transform 0.4s ease-out;
+        }
+
+        .stagger-children.visible > *:nth-child(1) { transition-delay: 0.05s; }
+        .stagger-children.visible > *:nth-child(2) { transition-delay: 0.1s; }
+        .stagger-children.visible > *:nth-child(3) { transition-delay: 0.15s; }
+        .stagger-children.visible > *:nth-child(4) { transition-delay: 0.2s; }
+        .stagger-children.visible > *:nth-child(5) { transition-delay: 0.25s; }
+        .stagger-children.visible > *:nth-child(6) { transition-delay: 0.3s; }
+        .stagger-children.visible > *:nth-child(7) { transition-delay: 0.35s; }
+        .stagger-children.visible > *:nth-child(8) { transition-delay: 0.4s; }
+        .stagger-children.visible > *:nth-child(9) { transition-delay: 0.45s; }
+        .stagger-children.visible > *:nth-child(10) { transition-delay: 0.5s; }
+        .stagger-children.visible > *:nth-child(11) { transition-delay: 0.55s; }
+        .stagger-children.visible > *:nth-child(12) { transition-delay: 0.6s; }
+        .stagger-children.visible > *:nth-child(13) { transition-delay: 0.65s; }
+        .stagger-children.visible > *:nth-child(14) { transition-delay: 0.7s; }
+        .stagger-children.visible > *:nth-child(15) { transition-delay: 0.75s; }
+        .stagger-children.visible > *:nth-child(16) { transition-delay: 0.8s; }
+
+        .stagger-children.visible > * {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive - Tablet */
+        @media (max-width: 1024px) {
+            section {
+                padding: 3rem 1.5rem;
+            }
+
+            .hero {
+                padding: 6rem 1.5rem 4rem;
+            }
+
+            .timeline {
+                padding-left: 1.5rem;
+            }
+        }
+
+        /* Responsive - Mobile */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .nav-social {
+                display: none;
+            }
+
+            .nav-container {
+                padding: 0 1rem;
+            }
+
+            .hero {
+                padding: 5rem 1rem 3rem;
+                text-align: center;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero h2 {
+                font-size: 1.1rem;
+            }
+
+            .hero-description {
+                font-size: 0.95rem;
+                padding: 0 0.5rem;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                gap: 0.75rem;
+                align-items: center;
+            }
+
+            .hero-buttons .btn {
+                width: 100%;
+                max-width: 280px;
+                justify-content: center;
+            }
+
+            section {
+                padding: 2.5rem 1rem;
+            }
+
+            .section-container {
+                padding: 2.5rem 1rem;
+            }
+
+            .section-title {
+                font-size: 1.75rem;
+                margin-bottom: 1.5rem;
+            }
+
+            .about-content p {
+                font-size: 0.95rem;
+            }
+
+            .tags-container {
+                gap: 0.5rem;
+                justify-content: center;
+            }
+
+            .tag {
+                font-size: 0.75rem;
+                padding: 0.35rem 0.75rem;
+            }
+
+            .feature-showcase {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+                padding: 2rem 0;
+            }
+
+            .feature-showcase.reverse {
+                grid-template-columns: 1fr;
+            }
+
+            .feature-showcase.reverse .feature-content {
+                order: 1;
+            }
+
+            .feature-showcase.reverse .feature-visual {
+                order: 2;
+            }
+
+            .feature-number {
+                font-size: 2rem;
+            }
+
+            .feature-title {
+                font-size: 1.25rem;
+            }
+
+            .feature-description {
+                font-size: 0.9rem;
+            }
+
+            .feature-tags .tag {
+                font-size: 0.7rem;
+            }
+
+            .screenshot-window {
+                border-radius: 0.5rem;
+            }
+
+            .screenshot-header {
+                padding: 0.5rem 0.75rem;
+            }
+
+            .screenshot-dot {
+                width: 8px;
+                height: 8px;
+            }
+
+            .screenshot-title {
+                font-size: 0.65rem;
+            }
+
+            .feature-code code {
+                font-size: 0.75rem;
+                padding: 0.75rem;
+            }
+
+            .code-header {
+                padding: 0.5rem 0.75rem;
+            }
+
+            .video-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+
+            .video-info {
+                padding: 1rem;
+            }
+
+            .video-info h3 {
+                font-size: 1rem;
+            }
+
+            .video-info p {
+                font-size: 0.85rem;
+            }
+
+            .tier-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .tier-multiplier {
+                font-size: 1.5rem;
+            }
+
+            .timeline-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0.25rem;
+            }
+
+            .timeline-title {
+                font-size: 1.1rem;
+            }
+
+            .timeline-meta {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+
+            .timeline-description {
+                font-size: 0.9rem;
+            }
+
+            footer {
+                padding: 1.5rem 1rem;
+            }
+
+            footer p {
+                font-size: 0.8rem;
+            }
+        }
+
+        /* Extra small screens */
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 1.75rem;
+            }
+
+            .hero h2 {
+                font-size: 1rem;
+            }
+
+            .section-title {
+                font-size: 1.5rem;
+            }
+
+            .feature-number {
+                font-size: 1.75rem;
+            }
+
+            .feature-title {
+                font-size: 1.15rem;
+            }
+
+            .timeline-title {
+                font-size: 1rem;
+            }
+
+            .tier-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 0.75rem;
+            }
+
+            .tier-top {
+                padding: 1.25rem 1rem 1rem;
+            }
+
+            .tier-icon-ring {
+                width: 44px;
+                height: 44px;
+            }
+
+            .tier-icon-ring svg {
+                width: 20px;
+                height: 20px;
+            }
+
+            .tier-multiplier {
+                font-size: 1.35rem;
+            }
+
+            .tier-benefits {
+                padding: 0.75rem 1rem 1.25rem;
+            }
+
+            .tier-benefit-row {
+                font-size: 0.75rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <div class="logo">Nova<span>Mart</span> Rewards</div>
+            <ul class="nav-links">
+                <li><a href="#about">About</a></li>
+                <li><a href="#technologies">Technologies</a></li>
+                <li><a href="#features">Features</a></li>
+                <li><a href="#demos">Demos</a></li>
+                <li><a href="#implementation">Implementation</a></li>
+                <li><a href="#tiers">Tiers</a></li>
+                <li><a href="#roadmap">Roadmap</a></li>
+            </ul>
+            <div class="nav-social">
+                <a href="https://github.com/Glorthur" target="_blank" aria-label="GitHub">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12Z"/></svg>
+                </a>
+                <a href="https://www.linkedin.com/in/gloria-arthur-536070150/" target="_blank" aria-label="LinkedIn">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286ZM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065Zm1.782 13.019H3.555V9h3.564v11.452ZM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003Z"/></svg>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="hero">
+        <p class="hero-subtitle">Case Study</p>
+        <h1>NovaMart Retail</h1>
+        <h2>Customer Loyalty Platform Implementation</h2>
+        <p class="hero-description">
+            A full-scale Salesforce loyalty program tackling customer churn, fragmented data, and zero engagement strategy. Points engine, four-tier system, rewards catalog, self-service portal, and executive analytics built entirely with declarative tools.
+        </p>
+        <div class="hero-buttons">
+            <a href="#features" class="btn btn-primary">
+                View Features
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 13.5 12 21m0 0-7.5-7.5M12 21V3"/></svg>
+            </a>
+            <a href="#implementation" class="btn btn-secondary">
+                Implementation Details
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/></svg>
+            </a>
+        </div>
+    </section>
+
+    <!-- About -->
+    <section id="about">
+        <h2 class="section-title animate-on-scroll">About The <span>Project</span></h2>
+        <div class="about animate-on-scroll">
+            <div class="about-content">
+                <p>NovaMart Retail is a rapidly growing omnichannel retailer with 25 stores across the Southeastern US and a thriving e-commerce platform generating $50M in annual revenue. But growth has masked a serious problem: customer churn jumped from 15% to 18% in one year, repeat purchase rates dropped by 29%, and 67% of departing customers cited "better rewards elsewhere" as their reason for leaving.</p>
+                <p>The root cause? No loyalty program. No way to reward repeat customers, no tiered benefits, no self-service portal. Customer data sat fragmented across POS, e-commerce, and email systems with no unified view. Store associates couldn't look up purchase history without digging through three different tools.</p>
+                <p>This implementation delivers a complete Customer Loyalty Platform on Salesforce. Six custom objects model the entire loyalty lifecycle: members, tiers, transactions, points ledger, rewards, and redemptions. Record-triggered flows handle points calculation and tier upgrades automatically. An Experience Cloud portal gives members self-service access to their balance, tier progress, and reward redemption. The whole thing runs on a Developer Edition org using only declarative configuration. No Apex.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Technologies -->
+    <section id="technologies">
+        <h2 class="section-title animate-on-scroll">Technologies <span>Used</span></h2>
+        <div class="tags-container stagger-children">
+            <span class="tag">Salesforce Platform</span>
+            <span class="tag">Experience Cloud</span>
+            <span class="tag">Custom Objects</span>
+            <span class="tag">Record-Triggered Flows</span>
+            <span class="tag">Screen Flows</span>
+            <span class="tag">Scheduled Flows</span>
+            <span class="tag">Validation Rules</span>
+            <span class="tag">Formula Fields</span>
+            <span class="tag">Duplicate Rules</span>
+            <span class="tag">Permission Sets</span>
+            <span class="tag">Sharing Rules</span>
+            <span class="tag">Email Templates</span>
+            <span class="tag">Reports & Dashboards</span>
+            <span class="tag">Lightning App</span>
+        </div>
+    </section>
+
+    <!-- Problems Solved -->
+    <section>
+        <h2 class="section-title animate-on-scroll">Problems <span>Solved</span></h2>
+        <div class="tags-container stagger-children">
+            <span class="tag">Rising Customer Churn (18%)</span>
+            <span class="tag">No Loyalty Program</span>
+            <span class="tag">Fragmented Customer Data</span>
+            <span class="tag">Manual Operations</span>
+            <span class="tag">No Self-Service Portal</span>
+            <span class="tag">No Customer Segmentation</span>
+            <span class="tag">No Points Tracking</span>
+            <span class="tag">Competitive Pressure</span>
+        </div>
+    </section>
+
+    <!-- Implementation Phases -->
+    <div class="experience-section" id="implementation">
+        <div class="section-container">
+            <h2 class="section-title animate-on-scroll">Implementation <span>Phases</span></h2>
+            <div class="timeline stagger-children">
+
+                <div class="timeline-item">
+                    <div class="timeline-header">
+                        <div class="timeline-title">Phase 1: Foundation</div>
+                        <div class="timeline-company">Custom Objects, Fields & Validation</div>
+                    </div>
+                    <div class="timeline-meta">
+                        <div class="timeline-meta-item">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg>
+                            3 days
+                        </div>
+                        <div class="timeline-meta-item">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9.594 3.94c.09-.542.56-.94 1.11-.94h2.593c.55 0 1.02.398 1.11.94l.213 1.281c.063.374.313.686.645.87.074.04.147.083.22.127.325.196.72.257 1.075.124l1.217-.456a1.125 1.125 0 0 1 1.37.49l1.296 2.247a1.125 1.125 0 0 1-.26 1.431l-1.003.827c-.293.241-.438.613-.43.992a7.723 7.723 0 0 1 0 .255c-.008.378.137.75.43.991l1.004.827c.424.35.534.955.26 1.43l-1.298 2.247a1.125 1.125 0 0 1-1.369.491l-1.217-.456c-.355-.133-.75-.072-1.076.124a6.47 6.47 0 0 1-.22.128c-.331.183-.581.495-.644.869l-.213 1.281c-.09.543-.56.94-1.11.94h-2.594c-.55 0-1.019-.398-1.11-.94l-.213-1.281c-.062-.374-.312-.686-.644-.87a6.52 6.52 0 0 1-.22-.127c-.325-.196-.72-.257-1.076-.124l-1.217.456a1.125 1.125 0 0 1-1.369-.49l-1.297-2.247a1.125 1.125 0 0 1 .26-1.431l1.004-.827c.292-.24.437-.613.43-.991a6.932 6.932 0 0 1 0-.255c.007-.38-.138-.751-.43-.992l-1.004-.827a1.125 1.125 0 0 1-.26-1.43l1.297-2.247a1.125 1.125 0 0 1 1.37-.491l1.216.456c.356.133.751.072 1.076-.124.072-.044.146-.086.22-.128.332-.183.582-.495.644-.869l.214-1.28Z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"/></svg>
+                            Object Manager
+                        </div>
+                    </div>
+                    <p class="timeline-description">Create six custom objects: Tier, Member, Reward, Transaction, Points Ledger, and Redemption. Configure lookups, master-detail relationships, formula fields (Next Tier, Points to Next Tier), validation rules for data quality, and duplicate rules to prevent one-Contact-many-Member scenarios.</p>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-header">
+                        <div class="timeline-title">Phase 1.5: Security Model</div>
+                        <div class="timeline-company">Access Control & App Setup</div>
+                    </div>
+                    <div class="timeline-meta">
+                        <div class="timeline-meta-item">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg>
+                            1 day
+                        </div>
+                        <div class="timeline-meta-item">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 1 0-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 0 0 2.25-2.25v-6.75a2.25 2.25 0 0 0-2.25-2.25H6.75a2.25 2.25 0 0 0-2.25 2.25v6.75a2.25 2.25 0 0 0 2.25 2.25Z"/></svg>
+                            Setup &rarr; Security
+                        </div>
+                    </div>
+                    <p class="timeline-description">Set OWD to Private on Member, Public Read Only on Tier and Reward. Create two permission sets (Loyalty Program Admin, Store Associate) with granular object access. Clone Customer Community User profile for portal members. Build sharing rules so portal users see only their own Member record. Create the NovaMart Loyalty Lightning app.</p>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-header">
+                        <div class="timeline-title">Phase 2: Automation</div>
+                        <div class="timeline-company">Flows, Email Templates & Logic</div>
+                    </div>
+                    <div class="timeline-meta">
+                        <div class="timeline-meta-item">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg>
+                            3 days
+                        </div>
+                        <div class="timeline-meta-item">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z"/></svg>
+                            Flow Builder
+                        </div>
+                    </div>
+                    <p class="timeline-description">Build record-triggered flows for transaction points calculation (purchase vs. return paths), tier upgrade checks on Annual_Points change, redemption processing with balance deduction and inventory decrement, and welcome email on member creation. Add scheduled flows for monthly expiration warnings, daily point expiration, and annual tier evaluation/reset.</p>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-header">
+                        <div class="timeline-title">Phase 3: Experience Cloud Portal</div>
+                        <div class="timeline-company">Self-Service Member Site</div>
+                    </div>
+                    <div class="timeline-meta">
+                        <div class="timeline-meta-item">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg>
+                            3 days
+                        </div>
+                        <div class="timeline-meta-item">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9.004 9.004 0 0 0 8.716-6.747M12 21a9.004 9.004 0 0 1-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m0 0a8.997 8.997 0 0 1 7.843 4.582M12 3a8.997 8.997 0 0 0-7.843 4.582m15.686 0A11.953 11.953 0 0 1 12 10.5c-2.998 0-5.74-1.1-7.843-2.918m15.686 0A8.959 8.959 0 0 1 21 12c0 .778-.099 1.533-.284 2.253m0 0A17.919 17.919 0 0 1 12 16.5c-3.162 0-6.133-.815-8.716-2.247m0 0A9.015 9.015 0 0 1 3 12c0-1.605.42-3.113 1.157-4.418"/></svg>
+                            Digital Experiences
+                        </div>
+                    </div>
+                    <p class="timeline-description">Build the NovaMart Rewards Portal using the Customer Service template. Configure member dashboard pages showing points balance, tier progress, and transaction history. Create the rewards catalog page. Build the SF_Portal_RedeemReward screen flow so members can browse and redeem rewards directly from the portal.</p>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-header">
+                        <div class="timeline-title">Phase 4: Reports & Dashboards</div>
+                        <div class="timeline-company">Executive Analytics</div>
+                    </div>
+                    <div class="timeline-meta">
+                        <div class="timeline-meta-item">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg>
+                            2 days
+                        </div>
+                        <div class="timeline-meta-item">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 0 1 3 19.875v-6.75ZM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 0 1-1.125-1.125V8.625ZM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 0 1-1.125-1.125V4.125Z"/></svg>
+                            Reports
+                        </div>
+                    </div>
+                    <p class="timeline-description">Create custom report types for Member-with-Transactions and Member-with-Redemptions. Build seven reports: enrollment trends, tier distribution, points economy, top members by lifetime points, redemption popularity, expiring points, and store distribution. Assemble the NovaMart Loyalty Dashboard with key metrics.</p>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-header">
+                        <div class="timeline-title">Phase 5: Testing & Sample Data</div>
+                        <div class="timeline-company">End-to-End Validation</div>
+                    </div>
+                    <div class="timeline-meta">
+                        <div class="timeline-meta-item">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg>
+                            3 days
+                        </div>
+                        <div class="timeline-meta-item">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M20.25 6.375c0 2.278-3.694 4.125-8.25 4.125S3.75 8.653 3.75 6.375m16.5 0c0-2.278-3.694-4.125-8.25-4.125S3.75 4.097 3.75 6.375m16.5 0v11.25c0 2.278-3.694 4.125-8.25 4.125s-8.25-1.847-8.25-4.125V6.375m16.5 0v3.75m-16.5-3.75v3.75m16.5 0v3.75C20.25 16.153 16.556 18 12 18s-8.25-1.847-8.25-4.125v-3.75m16.5 0c0 2.278-3.694 4.125-8.25 4.125s-8.25-1.847-8.25-4.125"/></svg>
+                            Data Import
+                        </div>
+                    </div>
+                    <p class="timeline-description">Import sample data: 5 contacts, 5 members across all tiers, 11 rewards, transaction history, redemption records, and points ledger entries. Validate all flows fire correctly: points calculation on new transactions, tier upgrades on threshold crossing, redemption balance checks, and portal self-service redemption end-to-end.</p>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Key Features -->
+    <section id="features">
+        <h2 class="section-title animate-on-scroll">Key <span>Features</span></h2>
+
+        <!-- Feature 1: Points Calculation Engine -->
+        <div class="feature-showcase animate-on-scroll">
+            <div class="feature-content">
+                <span class="feature-number">01</span>
+                <h3 class="feature-title">Points Calculation Engine</h3>
+                <p class="feature-description">Record-triggered flow on Transaction fires after insert and handles both purchases and returns. Points are calculated using the member's tier multiplier and any bonus multiplier, then rounded down. The flow updates the member's balance, lifetime total, annual total, and last activity date in a single transaction.</p>
+                <div class="feature-tags">
+                    <span class="tag">Record-Triggered Flow</span>
+                    <span class="tag">Transaction Object</span>
+                    <span class="tag">Auto-Calculation</span>
+                </div>
+            </div>
+            <div class="feature-visual">
+                <div class="feature-code">
+                    <div class="code-header">
+                        <span class="code-dot red"></span>
+                        <span class="code-dot yellow"></span>
+                        <span class="code-dot green"></span>
+                        <span class="code-filename">Calculate_Transaction_Points Flow Formula</span>
+                    </div>
+                    <pre><code>FLOOR(
+  {!$Record.Purchase_Amount__c}
+  * {!Get_Member.Current_Tier__r.Points_Multiplier__c}
+  * IF(
+      {!$Record.Is_Bonus_Transaction__c},
+      {!$Record.Bonus_Multiplier__c},
+      1
+    )
+)</code></pre>
+                </div>
+                <div class="feature-error">"Points_Earned__c is auto-populated by the flow. Manual edits are overwritten on save."</div>
+            </div>
+        </div>
+
+        <!-- Feature 2: Tier Upgrade Automation -->
+        <div class="feature-showcase reverse animate-on-scroll">
+            <div class="feature-content">
+                <span class="feature-number">02</span>
+                <h3 class="feature-title">Tier Upgrade Automation</h3>
+                <p class="feature-description">When a member's Annual_Points changes, a record-triggered flow queries all active tiers ordered by threshold descending, finds the highest tier the member qualifies for, and promotes them if it's above their current level. A tier upgrade email fires automatically. No manual intervention from staff.</p>
+                <div class="feature-tags">
+                    <span class="tag">Record-Triggered Flow</span>
+                    <span class="tag">Member Object</span>
+                    <span class="tag">Email Alert</span>
+                </div>
+            </div>
+            <div class="feature-visual">
+                <div class="feature-code">
+                    <div class="code-header">
+                        <span class="code-dot red"></span>
+                        <span class="code-dot yellow"></span>
+                        <span class="code-dot green"></span>
+                        <span class="code-filename">Tier Thresholds</span>
+                    </div>
+                    <pre><code>Bronze    →    0 points   (1.0x multiplier)
+Silver    →  500 points   (1.25x multiplier)
+Gold      → 2000 points   (1.5x multiplier)
+Platinum  → 5000 points   (2.0x multiplier)</code></pre>
+                </div>
+            </div>
+        </div>
+
+        <!-- Feature 3: Next Tier Formula -->
+        <div class="feature-showcase animate-on-scroll">
+            <div class="feature-content">
+                <span class="feature-number">03</span>
+                <h3 class="feature-title">Progress Tracking Formulas</h3>
+                <p class="feature-description">Two formula fields on the Member object give instant visibility into tier progression. Next_Tier shows the name of the next tier up (or "Max Tier Reached" for Platinum members). Points_to_Next_Tier calculates exactly how many more annual points are needed. Both update in real time with zero flow overhead.</p>
+                <div class="feature-tags">
+                    <span class="tag">Formula Fields</span>
+                    <span class="tag">Member Object</span>
+                    <span class="tag">Real-Time</span>
+                </div>
+            </div>
+            <div class="feature-visual">
+                <div class="feature-code">
+                    <div class="code-header">
+                        <span class="code-dot red"></span>
+                        <span class="code-dot yellow"></span>
+                        <span class="code-dot green"></span>
+                        <span class="code-filename">Points_to_Next_Tier__c Formula</span>
+                    </div>
+                    <pre><code>CASE(Current_Tier__r.Tier_Level__c,
+  1, MAX(0, 500 - Annual_Points__c),
+  2, MAX(0, 2000 - Annual_Points__c),
+  3, MAX(0, 5000 - Annual_Points__c),
+  4, 0,
+  0
+)</code></pre>
+                </div>
+                <div class="feature-code" style="margin-top: 1rem;">
+                    <div class="code-header">
+                        <span class="code-dot red"></span>
+                        <span class="code-dot yellow"></span>
+                        <span class="code-dot green"></span>
+                        <span class="code-filename">Next_Tier__c Formula</span>
+                    </div>
+                    <pre><code>CASE(Current_Tier__r.Tier_Level__c,
+  1, "Silver",
+  2, "Gold",
+  3, "Platinum",
+  4, "Max Tier Reached",
+  "Unknown"
+)</code></pre>
+                </div>
+            </div>
+        </div>
+
+        <!-- Feature 4: Rewards & Redemption Validation -->
+        <div class="feature-showcase reverse animate-on-scroll">
+            <div class="feature-content">
+                <span class="feature-number">04</span>
+                <h3 class="feature-title">Rewards Catalog & Redemption</h3>
+                <p class="feature-description">Eleven rewards in the catalog ranging from store credits to VIP event access. Two validation rules guard every redemption: one checks that the member has enough points, the other verifies their tier meets the reward's minimum requirement. The redemption flow then deducts points, creates a ledger entry, and decrements inventory if applicable.</p>
+                <div class="feature-tags">
+                    <span class="tag">Validation Rules</span>
+                    <span class="tag">Redemption Object</span>
+                    <span class="tag">Inventory Tracking</span>
+                </div>
+            </div>
+            <div class="feature-visual">
+                <div class="feature-code">
+                    <div class="code-header">
+                        <span class="code-dot red"></span>
+                        <span class="code-dot yellow"></span>
+                        <span class="code-dot green"></span>
+                        <span class="code-filename">Sufficient_Points_Required Validation</span>
+                    </div>
+                    <pre><code>AND(
+  ISNEW(),
+  Points_Used__c > Member__r.Points_Balance__c
+)</code></pre>
+                </div>
+                <div class="feature-error">"Member does not have sufficient points for this redemption."</div>
+                <div class="feature-code" style="margin-top: 1rem;">
+                    <div class="code-header">
+                        <span class="code-dot red"></span>
+                        <span class="code-dot yellow"></span>
+                        <span class="code-dot green"></span>
+                        <span class="code-filename">Minimum_Tier_Required Validation</span>
+                    </div>
+                    <pre><code>AND(
+  ISNEW(),
+  NOT(ISBLANK(Reward__r.Minimum_Tier__c)),
+  Member__r.Current_Tier__r.Tier_Level__c
+    < Reward__r.Minimum_Tier__r.Tier_Level__c
+)</code></pre>
+                </div>
+                <div class="feature-error">"Member's tier is not high enough to redeem this reward."</div>
+            </div>
+        </div>
+
+        <!-- Feature 5: Member Portal -->
+        <div class="feature-showcase animate-on-scroll">
+            <div class="feature-content">
+                <span class="feature-number">05</span>
+                <h3 class="feature-title">Self-Service Member Portal</h3>
+                <p class="feature-description">Experience Cloud site built on the Customer Service template. Members log in to see their points balance, current tier, progress toward the next tier, and full transaction history. The rewards catalog page displays available rewards filtered by the member's tier eligibility. A screen flow (SF_Portal_RedeemReward) handles the full redemption process with confirmation steps.</p>
+                <div class="feature-tags">
+                    <span class="tag">Experience Cloud</span>
+                    <span class="tag">Screen Flow</span>
+                    <span class="tag">Self-Service</span>
+                </div>
+            </div>
+            <div class="feature-visual">
+                <div class="feature-code">
+                    <div class="code-header">
+                        <span class="code-dot red"></span>
+                        <span class="code-dot yellow"></span>
+                        <span class="code-dot green"></span>
+                        <span class="code-filename">Portal Architecture</span>
+                    </div>
+                    <pre><code>NovaMart Rewards Portal
+├── Home (Member Dashboard)
+│   ├── Points Balance
+│   ├── Current Tier & Progress Bar
+│   └── Recent Transactions
+├── Rewards Catalog
+│   ├── Browse by Category
+│   ├── Tier Eligibility Filter
+│   └── Redeem (Screen Flow)
+└── My Activity
+    ├── Transaction History
+    ├── Redemption History
+    └── Points Ledger</code></pre>
+                </div>
+            </div>
+        </div>
+
+        <!-- Feature 6: Points Ledger -->
+        <div class="feature-showcase reverse animate-on-scroll">
+            <div class="feature-content">
+                <span class="feature-number">06</span>
+                <h3 class="feature-title">Points Ledger Audit Trail</h3>
+                <p class="feature-description">Every point movement gets a ledger entry. Purchases create "Earned" entries, redemptions create "Redeemed" entries, and scheduled flows create "Expired" entries. Each row links back to its source transaction or redemption. The master-detail relationship to Member means deleting a member cascades to their full ledger. Finance gets complete visibility into points liability.</p>
+                <div class="feature-tags">
+                    <span class="tag">Points Ledger Object</span>
+                    <span class="tag">Master-Detail</span>
+                    <span class="tag">Audit Trail</span>
+                </div>
+            </div>
+            <div class="feature-visual">
+                <div class="feature-code">
+                    <div class="code-header">
+                        <span class="code-dot red"></span>
+                        <span class="code-dot yellow"></span>
+                        <span class="code-dot green"></span>
+                        <span class="code-filename">Points_Ledger__c Entry Types</span>
+                    </div>
+                    <pre><code>Entry Type    | Points | Source
+──────────────┼────────┼──────────────────
+Earned        | +150   | Transaction TXN-001
+Earned (Bonus)| +300   | Transaction TXN-002
+Redeemed      | -500   | Redemption RDM-001
+Expired       | -75    | Scheduled Flow
+Return        | -50    | Transaction TXN-003</code></pre>
+                </div>
+            </div>
+        </div>
+
+        <!-- Feature 7: Security Model -->
+        <div class="feature-showcase animate-on-scroll">
+            <div class="feature-content">
+                <span class="feature-number">07</span>
+                <h3 class="feature-title">Security Model</h3>
+                <p class="feature-description">Member records are Private by default. Two permission sets control internal access: Loyalty Program Admin gets full CRUD on all objects, while Store Associates get limited create/read with no delete. Portal users run on a cloned Customer Community profile with read-only access to most fields. A sharing rule ensures portal members see only their own Member record.</p>
+                <div class="feature-tags">
+                    <span class="tag">OWD</span>
+                    <span class="tag">Permission Sets</span>
+                    <span class="tag">Sharing Rules</span>
+                </div>
+            </div>
+            <div class="feature-visual">
+                <div class="feature-code">
+                    <div class="code-header">
+                        <span class="code-dot red"></span>
+                        <span class="code-dot yellow"></span>
+                        <span class="code-dot green"></span>
+                        <span class="code-filename">Organization-Wide Defaults</span>
+                    </div>
+                    <pre><code>Object           | Internal        | External
+─────────────────┼─────────────────┼─────────────────
+Tier__c          | Public Read Only| Public Read Only
+Member__c        | Private         | Private
+Reward__c        | Public Read Only| Public Read Only
+Transaction__c   | Controlled by Parent (Member)
+Points_Ledger__c | Controlled by Parent (Member)
+Redemption__c    | Controlled by Parent (Member)</code></pre>
+                </div>
+            </div>
+        </div>
+
+        <!-- Feature 8: Executive Dashboard -->
+        <div class="feature-showcase reverse animate-on-scroll">
+            <div class="feature-content">
+                <span class="feature-number">08</span>
+                <h3 class="feature-title">Executive Dashboard</h3>
+                <p class="feature-description">Seven reports feed into a single dashboard giving leadership real-time visibility into program health. Enrollment trends over time, tier distribution breakdown, points economy (earned vs. redeemed vs. expired), top members by lifetime points, most popular rewards, expiring points liability, and member distribution by preferred store.</p>
+                <div class="feature-tags">
+                    <span class="tag">Reports</span>
+                    <span class="tag">Dashboards</span>
+                    <span class="tag">Analytics</span>
+                </div>
+            </div>
+            <div class="feature-visual">
+                <div class="feature-code">
+                    <div class="code-header">
+                        <span class="code-dot red"></span>
+                        <span class="code-dot yellow"></span>
+                        <span class="code-dot green"></span>
+                        <span class="code-filename">NovaMart Loyalty Dashboard</span>
+                    </div>
+                    <pre><code>┌─────────────────┬─────────────────┐
+│ Enrollment      │ Tier            │
+│ Trends (Line)   │ Distribution    │
+│                 │ (Donut)         │
+├─────────────────┼─────────────────┤
+│ Points Economy  │ Top Members     │
+│ Earned/Redeemed │ by Lifetime Pts │
+│ (Stacked Bar)   │ (Table)         │
+├─────────────────┼─────────────────┤
+│ Popular Rewards │ Store           │
+│ (Horizontal Bar)│ Distribution    │
+│                 │ (Pie)           │
+└─────────────────┴─────────────────┘</code></pre>
+                </div>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- Live Demos -->
+    <div class="experience-section" id="demos">
+        <div class="section-container">
+            <h2 class="section-title animate-on-scroll">Live <span>Demos</span></h2>
+            <div class="video-grid stagger-children">
+
+                <div class="video-card">
+                    <div class="screenshot-window">
+                        <div class="screenshot-header">
+                            <span class="screenshot-dot red"></span>
+                            <span class="screenshot-dot yellow"></span>
+                            <span class="screenshot-dot green"></span>
+                            <span class="screenshot-title">Tier Upgrade Flow</span>
+                        </div>
+                        <iframe src="https://www.youtube.com/embed/rJ14Ki2G2Oc" title="Tier Upgrade Flow" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                    </div>
+                    <div class="video-info">
+                        <h3>Tier Upgrade Flow</h3>
+                        <p>Walkthrough of the tier upgrade record-triggered flow built in Flow Builder, showing the decision logic, tier threshold checks, and member update steps.</p>
+                    </div>
+                </div>
+
+                <div class="video-card">
+                    <div class="screenshot-window">
+                        <div class="screenshot-header">
+                            <span class="screenshot-dot red"></span>
+                            <span class="screenshot-dot yellow"></span>
+                            <span class="screenshot-dot green"></span>
+                            <span class="screenshot-title">Portal User Experience</span>
+                        </div>
+                        <iframe src="https://www.youtube.com/embed/8Phi1WGvKbw" title="Portal User Experience" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                    </div>
+                    <div class="video-info">
+                        <h3>Portal User Experience</h3>
+                        <p>A member logs into the NovaMart Rewards Portal, checks their balance, browses rewards, and redeems points through the screen flow.</p>
+                    </div>
+                </div>
+
+                <div class="video-card">
+                    <div class="screenshot-window">
+                        <div class="screenshot-header">
+                            <span class="screenshot-dot red"></span>
+                            <span class="screenshot-dot yellow"></span>
+                            <span class="screenshot-dot green"></span>
+                            <span class="screenshot-title">Points Earned Flow</span>
+                        </div>
+                        <iframe src="https://www.youtube.com/embed/KDH7wb-DHFA" title="Points Earned Flow" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                    </div>
+                    <div class="video-info">
+                        <h3>Points Earned Flow</h3>
+                        <p>Creating a new transaction and watching the flow calculate points, update the member's balance, and create a ledger entry automatically.</p>
+                    </div>
+                </div>
+
+                <div class="video-card">
+                    <div class="screenshot-window">
+                        <div class="screenshot-header">
+                            <span class="screenshot-dot red"></span>
+                            <span class="screenshot-dot yellow"></span>
+                            <span class="screenshot-dot green"></span>
+                            <span class="screenshot-title">Dashboard</span>
+                        </div>
+                        <iframe src="https://www.youtube.com/embed/VbBPHTuQMho" title="Dashboard" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                    </div>
+                    <div class="video-info">
+                        <h3>Executive Dashboard</h3>
+                        <p>The NovaMart Loyalty Dashboard showing enrollment trends, tier distribution, points economy, and top members at a glance.</p>
+                    </div>
+                </div>
+
+                <div class="video-card">
+                    <div class="screenshot-window">
+                        <div class="screenshot-header">
+                            <span class="screenshot-dot red"></span>
+                            <span class="screenshot-dot yellow"></span>
+                            <span class="screenshot-dot green"></span>
+                            <span class="screenshot-title">Backend Admin Experience</span>
+                        </div>
+                        <iframe src="https://www.youtube.com/embed/aTQwVK703f4" title="Backend Admin Experience" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                    </div>
+                    <div class="video-info">
+                        <h3>Backend Admin Experience</h3>
+                        <p>The administrator view: managing members, configuring tiers, reviewing transactions, and navigating the NovaMart Loyalty Lightning app.</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Tier System -->
+    <section id="tiers">
+        <h2 class="section-title animate-on-scroll">Tier <span>System</span></h2>
+        <div class="tier-grid stagger-children">
+
+            <div class="tier-card bronze">
+                <div class="tier-glow"></div>
+                <div class="tier-top">
+                    <div class="tier-icon-ring">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12c0 1.268-.63 2.39-1.593 3.068a3.745 3.745 0 0 1-1.043 3.296 3.745 3.745 0 0 1-3.296 1.043A3.745 3.745 0 0 1 12 21c-1.268 0-2.39-.63-3.068-1.593a3.746 3.746 0 0 1-3.296-1.043 3.745 3.745 0 0 1-1.043-3.296A3.745 3.745 0 0 1 3 12c0-1.268.63-2.39 1.593-3.068a3.745 3.745 0 0 1 1.043-3.296 3.746 3.746 0 0 1 3.296-1.043A3.746 3.746 0 0 1 12 3c1.268 0 2.39.63 3.068 1.593a3.746 3.746 0 0 1 3.296 1.043 3.746 3.746 0 0 1 1.043 3.296A3.745 3.745 0 0 1 21 12Z"/></svg>
+                    </div>
+                    <h3>Bronze</h3>
+                    <div class="tier-multiplier">1.0x</div>
+                    <div class="tier-multiplier-label">Points Multiplier</div>
+                </div>
+                <div class="tier-threshold-bar">
+                    <span><strong>0</strong> points to qualify</span>
+                </div>
+                <div class="tier-benefits">
+                    <div class="tier-benefit-row">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5"/></svg>
+                        1 point per $1 spent
+                    </div>
+                    <div class="tier-benefit-row">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5"/></svg>
+                        Entry tier for all new members
+                    </div>
+                </div>
+            </div>
+
+            <div class="tier-card silver">
+                <div class="tier-glow"></div>
+                <div class="tier-top">
+                    <div class="tier-icon-ring">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M11.48 3.499a.562.562 0 0 1 1.04 0l2.125 5.111a.563.563 0 0 0 .475.345l5.518.442c.499.04.701.663.321.988l-4.204 3.602a.563.563 0 0 0-.182.557l1.285 5.385a.562.562 0 0 1-.84.61l-4.725-2.885a.562.562 0 0 0-.586 0L6.982 20.54a.562.562 0 0 1-.84-.61l1.285-5.386a.562.562 0 0 0-.182-.557l-4.204-3.602a.562.562 0 0 1 .321-.988l5.518-.442a.563.563 0 0 0 .475-.345L11.48 3.5Z"/></svg>
+                    </div>
+                    <h3>Silver</h3>
+                    <div class="tier-multiplier">1.25x</div>
+                    <div class="tier-multiplier-label">Points Multiplier</div>
+                </div>
+                <div class="tier-threshold-bar">
+                    <span><strong>500</strong> annual points to qualify</span>
+                </div>
+                <div class="tier-benefits">
+                    <div class="tier-benefit-row">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5"/></svg>
+                        1.25x points on every purchase
+                    </div>
+                    <div class="tier-benefit-row">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5"/></svg>
+                        Free shipping on orders over $50
+                    </div>
+                </div>
+            </div>
+
+            <div class="tier-card gold">
+                <div class="tier-glow"></div>
+                <div class="tier-top">
+                    <div class="tier-icon-ring">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 18.75h-9m9 0a3 3 0 0 1 3 3h-15a3 3 0 0 1 3-3m9 0v-3.375c0-.621-.503-1.125-1.125-1.125h-.871M7.5 18.75v-3.375c0-.621.504-1.125 1.125-1.125h.872m5.007 0H9.497m5.007 0a7.454 7.454 0 0 1-.982-3.172M9.497 14.25a7.454 7.454 0 0 0 .982-3.172M12 3.75a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z"/></svg>
+                    </div>
+                    <h3>Gold</h3>
+                    <div class="tier-multiplier">1.5x</div>
+                    <div class="tier-multiplier-label">Points Multiplier</div>
+                </div>
+                <div class="tier-threshold-bar">
+                    <span><strong>2,000</strong> annual points to qualify</span>
+                </div>
+                <div class="tier-benefits">
+                    <div class="tier-benefit-row">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5"/></svg>
+                        1.5x points on every purchase
+                    </div>
+                    <div class="tier-benefit-row">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5"/></svg>
+                        Free shipping on all orders
+                    </div>
+                    <div class="tier-benefit-row">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5"/></svg>
+                        Early access to sales
+                    </div>
+                </div>
+            </div>
+
+            <div class="tier-card platinum">
+                <div class="tier-glow"></div>
+                <div class="tier-top">
+                    <div class="tier-icon-ring">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904 9 18.75l-.813-2.846a4.5 4.5 0 0 0-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 0 0 3.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 0 0 3.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 0 0-3.09 3.09ZM18.259 8.715 18 9.75l-.259-1.035a3.375 3.375 0 0 0-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 0 0 2.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 0 0 2.455 2.456L21.75 6l-1.036.259a3.375 3.375 0 0 0-2.455 2.456ZM16.894 20.567 16.5 21.75l-.394-1.183a2.25 2.25 0 0 0-1.423-1.423L13.5 18.75l1.183-.394a2.25 2.25 0 0 0 1.423-1.423l.394-1.183.394 1.183a2.25 2.25 0 0 0 1.423 1.423l1.183.394-1.183.394a2.25 2.25 0 0 0-1.423 1.423Z"/></svg>
+                    </div>
+                    <h3>Platinum</h3>
+                    <div class="tier-multiplier">2.0x</div>
+                    <div class="tier-multiplier-label">Points Multiplier</div>
+                </div>
+                <div class="tier-threshold-bar">
+                    <span><strong>5,000</strong> annual points to qualify</span>
+                </div>
+                <div class="tier-benefits">
+                    <div class="tier-benefit-row">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5"/></svg>
+                        2x points on every purchase
+                    </div>
+                    <div class="tier-benefit-row">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5"/></svg>
+                        Free shipping on all orders
+                    </div>
+                    <div class="tier-benefit-row">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5"/></svg>
+                        VIP event invitations
+                    </div>
+                    <div class="tier-benefit-row">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5"/></svg>
+                        Birthday gift reward
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Future Enhancements / Roadmap -->
+    <div class="experience-section" id="roadmap">
+        <div class="section-container">
+            <h2 class="section-title animate-on-scroll">Future <span>Enhancements</span></h2>
+            <p class="section-subtitle animate-on-scroll">Phase 2 recommendations for scaling the platform as NovaMart grows.</p>
+            <div class="roadmap-grid stagger-children">
+
+                <div class="roadmap-item">
+                    <div class="roadmap-title">POS Integration</div>
+                    <div class="roadmap-subtitle">Real-Time Transaction Sync</div>
+                    <div class="roadmap-meta">
+                        <div class="roadmap-meta-item">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg>
+                            4 weeks
+                        </div>
+                    </div>
+                    <p class="roadmap-description">Connect Salesforce to in-store POS systems so transactions flow in automatically. Eliminate manual data entry and give store associates real-time points balance at checkout.</p>
+                </div>
+
+                <div class="roadmap-item">
+                    <div class="roadmap-title">Mobile App</div>
+                    <div class="roadmap-subtitle">Native Loyalty Experience</div>
+                    <div class="roadmap-meta">
+                        <div class="roadmap-meta-item">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg>
+                            6 weeks
+                        </div>
+                    </div>
+                    <p class="roadmap-description">Native mobile app with barcode scanning for in-store points earning, push notifications for tier upgrades and expiring points, and one-tap reward redemption.</p>
+                </div>
+
+                <div class="roadmap-item">
+                    <div class="roadmap-title">Marketing Cloud Integration</div>
+                    <div class="roadmap-subtitle">Automated Email Journeys</div>
+                    <div class="roadmap-meta">
+                        <div class="roadmap-meta-item">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg>
+                            3 weeks
+                        </div>
+                    </div>
+                    <p class="roadmap-description">Replace basic email alerts with Marketing Cloud journeys. Automated re-engagement campaigns for dormant members, personalized reward recommendations, and tier milestone celebrations.</p>
+                </div>
+
+                <div class="roadmap-item">
+                    <div class="roadmap-title">Einstein Analytics</div>
+                    <div class="roadmap-subtitle">AI-Driven Customer Insights</div>
+                    <div class="roadmap-meta">
+                        <div class="roadmap-meta-item">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg>
+                            4 weeks
+                        </div>
+                    </div>
+                    <p class="roadmap-description">Deploy Einstein to predict churn risk, identify upsell opportunities, and segment members by purchasing behavior. Replace manual reporting with AI-generated insights and recommendations.</p>
+                </div>
+
+                <div class="roadmap-item">
+                    <div class="roadmap-title">Referral Program</div>
+                    <div class="roadmap-subtitle">Member-to-Member Growth</div>
+                    <div class="roadmap-meta">
+                        <div class="roadmap-meta-item">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg>
+                            2 weeks
+                        </div>
+                    </div>
+                    <p class="roadmap-description">Members earn bonus points for referring friends who enroll and make their first purchase. Referral tracking object with automated point crediting for both referrer and referee.</p>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Documentation -->
+    <section id="docs">
+        <h2 class="section-title animate-on-scroll">Project <span>Documentation</span></h2>
+        <div class="animate-on-scroll">
+            <a href="Solution_Design.html" class="doc-card" target="_blank">
+                <h3>Solution Design Document</h3>
+                <p>Complete solution architecture covering data model, object relationships, automation design, validation rules, security model, Experience Cloud portal, and reporting specifications.</p>
+                <div class="project-tags">
+                    <span class="project-tag">Architecture</span>
+                    <span class="project-tag">Data Model</span>
+                    <span class="project-tag">Automation</span>
+                    <span class="project-tag">Security</span>
+                </div>
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 NovaMart Retail Loyalty Platform Implementation. All rights reserved.</p>
+    </footer>
+
+    <script>
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.animate-on-scroll, .stagger-children').forEach(el => {
+            observer.observe(el);
+        });
+
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        const nav = document.querySelector('nav');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                nav.style.background = 'rgba(2, 6, 23, 0.95)';
+            } else {
+                nav.style.background = 'rgba(2, 6, 23, 0.8)';
+            }
+        });
+    </script>
+
+</body>
+</html>
